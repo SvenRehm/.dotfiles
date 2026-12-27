@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   One-shot setup: Git Bash + fzf + WezTerm + font + all dotfiles.
 
@@ -20,8 +20,7 @@ function Write-Step($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
 
 # --- winget ---------------------------------------------------------------
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-    Write-Host "winget not found. Install 'App Installer' from the Microsoft Store, then rerun." -ForegroundColor Red
-    exit 1
+    throw "winget not found. Install 'App Installer' from the Microsoft Store, then rerun."
 }
 
 function Install-Package($id, $name) {
